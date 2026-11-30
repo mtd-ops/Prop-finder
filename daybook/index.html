@@ -116,67 +116,44 @@ h2{font-family:var(--f-display);font-size:15px;margin:8px 0 0;letter-spacing:.02
 
 <script>
 (function(){
-const START="2026-11-24", END="2026-12-06";
+const START="2026-11-30", END="2026-12-06";
 const M="meridian", C="class", K="career";
 const PLAN={
- "2026-11-24":[
-  [M,"Finish snapshot notes","Page 10: what a snapshot is, the gain (less smear), the cost (writes to the cluster), and the to-confirm: do older snapshots already exist?"],
-  [M,"Tradeoff table: target layer","Columns: option · what it gets you · what it costs · decision. Rows: application layer, infrastructure (MooseFS), other evidence (jump host, NetFlow, firewall logs)"],
-  [C,"CMSC 240: arrays","Reverse an int array in place. Draw the memory on paper first, then make it ASan clean"]],
- "2026-11-25":[
-  [M,"Tradeoff table: acquisition strategy","Rows: dead box, pure live, hybrid (one chunkserver at a time), DR site and backups. Use your pages 7 and 8 and the blog citation"],
-  [M,"NIST SP 800-86 and RFC 3227","Read the order-of-volatility parts, then write a ranked preservation list. Include expiring logs (raw SIEM 30 days) and MooseFS trash"],
-  [C,"CMSC 240: strings","Write your own strlen, then a copy that moves one char at a time and adds the '\\0'"]],
- "2026-11-26":[],
- "2026-11-27":[
-  [M,"Tradeoff table: OS, tools, system state","Linux vs Windows, which tools (memory, disk, MooseFS's own), and how you record cluster state before and after"],
-  [M,"PCI DSS Req. 10 and 12.10, plus integrity model","What PCI requires for logs and incident response, then your answer: how you hash and prove copies weren't altered"],
-  [C,"CMSC 240: dynamic memory and one redo","Return a new copy of a string (malloc, check NULL, free in main), then redo stats from scratch"]],
- "2026-11-28":[
-  [M,"Draft: tradeoffs and strategy sections","Turn the tables into paragraphs. One paragraph per decision: what you chose, what you rejected, what it costs"],
-  [M,"Draft: integrity and limits sections","Include your to-confirm list as assumptions, and what your method does NOT do"],
-  [C,"CMSC 240: full mock exam","All four, timed. Comments first. Get three fully clean before the fourth"]],
- "2026-11-29":[
-  [M,"Draft: executive summary and citations","Write the summary last. Check every citation has a source in your references"],
-  [C,"CMSC 240: fix what the mock exposed","Redo the problem you missed, from scratch"],
-  [M,"First out-loud defense run","Explain your approach in 5 minutes, out loud. Note where you stumble"]],
  "2026-11-30":[
-  [M,"Final pass on the report","Read it top to bottom once. Fix anything unclear"],
-  [M,"Defense questions 1–5 out loud","Why live? Why this layer? How do you prove integrity? What can't you see? What would you do differently?"],
-  [C,"CMSC 240: one retake practice problem","Timed, comment first, ASan clean. Retake is Thu Dec 3 at 10:00"]],
+  [C,"CMSC 240: arrays and strings","Reverse an int array in place, then write your own strlen and a string copy that adds the '\\0'. Comments first, make it ASan clean"],
+  [M,"Finish snapshot notes","Page 10: what a snapshot is, the gain (less smear), the cost (writes to the cluster), and the to-confirm: do older snapshots already exist?"],
+  [M,"Tradeoff tables: target layer and acquisition strategy","Columns: option · what it gets you · what it costs · decision. Pages 7 and 8 are most of the strategy table already"]],
  "2026-12-01":[
-  [M,"Defense questions 6–10 out loud","Smear, the insider angle, the version unknowns, PCI, and your tool choices"],
-  [M,"Check the syllabus and submit if due","Confirm the report and oral defense dates"],
-  [C,"CMSC 240: redo your weakest problem","Timed, ASan clean"]],
+  [C,"CMSC 240: dynamic memory, then redo stats","Return a new copy of a string (malloc, check NULL, free in main). Then stats from a blank file, timed"],
+  [M,"Ranked preservation list","Skim the order-of-volatility parts of NIST SP 800-86 and RFC 3227, then rank: master RAM, trash, changelogs, expiring logs (SIEM 30 days), chunk data"],
+  [M,"Tradeoff table: OS, tools, system state","Linux vs Windows, which tools (memory, disk, MooseFS's own commands), how you hash copies and record cluster state before and after"]],
  "2026-12-02":[
-  [M,"Final read, submit if not yet","Last look at formatting and citations"],
-  [C,"CMSC 240: short mock (three problems)","Timed like the real thing. Then stop: no cramming the night before"],
-  [K,"Security+: Dion Domain 1, next section","Or 15 minutes of flashcards if the day is full"]],
+  [C,"CMSC 240: full mock exam","Four problems, timed like the real thing. Comments first, three fully clean before the fourth. Then stop: no cramming tonight"],
+  [M,"Draft the decision sections","One paragraph per decision from your tables: what you chose, what you rejected, what it costs. Cite the man pages and the blog"],
+  [M,"Draft integrity and limits","How you prove copies weren't altered, your footprint, and the to-confirm list as stated assumptions"]],
  "2026-12-03":[
-  [M,"5-minute walkthrough out loud","The whole approach, start to finish, no notes"],
   [C,"CMSC 240 retake, 10:00 am","Breakfast, arrive early. Comments first, bank three clean programs before the fourth"],
-  [K,"Python: Automate the Boring Stuff ch. 3","Practice questions first; skim if you get most of them"]],
+  [M,"Executive summary, citations, final read","Write the summary last. Every claim has a source; every unknown is stated as an assumption"],
+  [M,"Defense run out loud","5-minute walkthrough, then: why live, why this layer, how you prove integrity, what you can't see, what you'd change"]],
  "2026-12-04":[
-  [M,"Meridian final and oral defense","Check the syllabus for the exact time"],
-  [K,"Security+: Dion Domain 1, next section",""],
-  [K,"Python: ch. 4","Practice questions first"]],
+  [M,"Defense questions, one more pass","Smear, the insider angle, the version unknowns, PCI, your tool choices"],
+  [M,"Submit the report","Check the syllabus for the exact due time and defense slot"],
+  [M,"Meridian final and oral defense","You know this material. Explain your reasoning, and say plainly what your method can't prove"]],
  "2026-12-05":[
-  [M,"1-page Meridian summary for your portfolio","What the problem was, your approach, and what it shows you can do"],
-  [K,"Python: ch. 5",""],
-  [K,"Security+: Domain 1 section quizzes",""]],
+  [K,"Rest morning, then the weekly review","Tick off the week and list what finals still need"],
+  [K,"Security+: Dion Domain 1, next section",""],
+  [K,"Python: Automate the Boring Stuff ch. 3","Practice questions first; skim if you get most of them"]],
  "2026-12-06":[
-  [K,"Weekly review","Tick off the week and plan finals"],
+  [K,"Plan finals week","What's due, when, and three tasks a day"],
   [K,"Security+: 15 minutes of flashcards",""],
-  [K,"Python: ch. 6","Then plan Project 1 in plain-English comments"]]
+  [K,"Python: ch. 4","Practice questions first"]]
 };
 const FOCUS={
- "2026-11-24":"Three tasks, any order, any time. Snapshots first since it's half done.",
- "2026-11-26":"Thanksgiving. Day off.",
- "2026-11-28":"Big day: two draft sections and the C mock exam.",
- "2026-11-30":"Final week: Meridian report and defense, and the C retake Thursday at 10:00.",
- "2026-12-02":"Lights out by 10:30. Retake is tomorrow at 10:00.",
- "2026-12-03":"CMSC 240 retake at 10:00 am. Meridian walkthrough after.",
- "2026-12-04":"Meridian final. After this, the career work picks back up."
+ "2026-11-30":"Restart. C retake is Thursday at 10:00, Meridian final is Friday (check the syllabus). Three tasks a day.",
+ "2026-12-02":"Mock exam today. Lights out by 10:30: retake is tomorrow at 10:00.",
+ "2026-12-03":"Retake at 10:00 am. Meridian wrap-up after.",
+ "2026-12-04":"Meridian final day.",
+ "2026-12-06":"4:00 am work day. Keep it light."
 };
 const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let checks=store.get("daybook.three",{});
