@@ -116,40 +116,49 @@ h2{font-family:var(--f-display);font-size:15px;margin:8px 0 0;letter-spacing:.02
 
 <script>
 (function(){
-const START="2026-12-01", END="2026-12-06";
+const START="2026-12-01", END="2026-12-08";
 const M="meridian", C="class", K="career";
 const PLAN={
  "2026-12-01":[
   [C,"CMSC 240: three quick drills","20 minutes each from a blank file: reverse an int array in place, your own strlen, then return a malloc'd copy of a string (check NULL, free in main). ASan clean"],
-  [M,"Tradeoff tables: target layer and acquisition strategy","Option · gets · costs · decision. Pages 7 and 8 are most of the strategy table. Add snapshots as one row: less smear, but it writes to the cluster"],
-  [M,"Ranked preservation list","Rank what disappears first: master RAM, MooseFS trash, changelogs, expiring logs (raw SIEM 30 days), then chunk data. One line of why each"]],
+  [C,"CMSC 240: redo stats from scratch","Timed, no old code. Comment first, make it ASan clean"],
+  [M,"Tradeoff table: acquisition strategy","Option · gets · costs · decision. Rows: dead box, pure live, hybrid (one node at a time), DR site and backups, snapshot. Pages 7 and 8 are most of it"]],
  "2026-12-02":[
-  [C,"CMSC 240: full mock exam","Four problems, timed like the real thing. Comments first, three fully clean before the fourth. Then stop: no cramming tonight"],
-  [M,"Draft the decision sections","One paragraph per decision from your tables and notes: what you chose, what you rejected, what it costs. Include OS and tools here (Linux; memory, disk and MooseFS's own commands)"],
-  [M,"Draft integrity and limits","How you hash and prove copies weren't altered, your footprint, smear, and the to-confirm list as stated assumptions"]],
+  [C,"CMSC 240: full mock exam","Four problems, timed like the real thing. Comments first, three fully clean before the fourth"],
+  [C,"CMSC 240: fix what the mock exposed","Redo only the problem you missed. Then stop: no cramming tonight"],
+  [M,"Tradeoff table: target layer","Rows: application layer, infrastructure (MooseFS), other evidence (jump host recordings, NetFlow, firewall logs)"]],
  "2026-12-03":[
   [C,"CMSC 240 retake, 10:00 am","Breakfast, arrive early. Comments first, bank three clean programs before the fourth"],
-  [M,"Executive summary, citations, final read","Write the summary last. Every claim has a source; every unknown is stated as an assumption"],
-  [M,"Defense run out loud","5-minute walkthrough, then: why live, why this layer, how you prove integrity, what you can't see, what you'd change"]],
+  [M,"Ranked preservation list","Rank what disappears first: master RAM, MooseFS trash, changelogs, expiring logs (raw SIEM 30 days), then chunk data. One line of why each"],
+  [M,"Tradeoff table: OS, tools, system state","Linux vs Windows; memory, disk and MooseFS's own commands; how you hash copies and record cluster state before and after"]],
  "2026-12-04":[
-  [M,"Defense questions, one more pass","Smear, the insider angle, the version unknowns, PCI, your tool choices"],
-  [M,"Submit the report","Check the syllabus for the exact due time and defense slot"],
-  [M,"Meridian final and oral defense","You know this material. Explain your reasoning, and say plainly what your method can't prove"]],
+  [M,"Draft the decision sections","One paragraph per decision from your tables: what you chose, what you rejected, what it costs. Cite the man pages and the blog"],
+  [M,"Skim PCI DSS Req. 10 and 12.10","What PCI says about keeping logs and incident response, and one line on how your plan respects it"],
+  [M,"Draft integrity and limits","How you prove copies weren't altered, your footprint, smear, and the to-confirm list as stated assumptions"]],
  "2026-12-05":[
-  [K,"Rest morning, then the weekly review","Tick off the week and list what finals still need"],
-  [K,"Security+: Dion Domain 1, next section",""],
-  [K,"Python: Automate the Boring Stuff ch. 3","Practice questions first; skim if you get most of them"]],
+  [M,"Draft the executive summary and citations","Write the summary last. Every claim has a source; every unknown is an assumption"],
+  [M,"Full read and fix","Top to bottom once, fixing anything unclear. Check against the rubric's four parts"],
+  [M,"First defense run out loud","5-minute walkthrough of your approach. Note where you stumble"]],
  "2026-12-06":[
-  [K,"Plan finals week","What's due, when, and three tasks a day"],
-  [K,"Security+: 15 minutes of flashcards",""],
-  [K,"Python: ch. 4","Practice questions first"]]
+  [M,"Defense questions 1–5 out loud","Why live? Why this layer? How do you prove integrity? What can't you see? What would you change?"],
+  [M,"Fix the spots you stumbled on","Short notes, not a rewrite"],
+  [K,"Rest","4:00 am work day. That's enough for today"]],
+ "2026-12-07":[
+  [M,"Defense questions 6–10 out loud","Smear, the insider angle, the version unknowns, PCI, your tool choices"],
+  [M,"Final read and formatting","Name, date, references, page numbers. Ready to submit"],
+  [M,"Submit early if allowed","Then lights out by 10:30"]],
+ "2026-12-08":[
+  [M,"Meridian due 12:15 pm","Report in and oral defense. Explain your reasoning, and say plainly what your method can't prove"],
+  [K,"Celebrate","Semester's hardest piece is done"],
+  [K,"Plan the rest of finals","What's left, when, three tasks a day"]]
 };
 const FOCUS={
- "2026-12-01":"C retake Thursday at 10:00, Meridian final Friday (check the syllabus). Three tasks today.",
+ "2026-12-01":"C first through Thursday. One Meridian table a day until the retake is done.",
  "2026-12-02":"Mock exam today. Lights out by 10:30: retake is tomorrow at 10:00.",
- "2026-12-03":"Retake at 10:00 am. Meridian wrap-up after.",
- "2026-12-04":"Meridian final day.",
- "2026-12-06":"4:00 am work day. Keep it light."
+ "2026-12-03":"Retake at 10:00 am. Then two Meridian pieces.",
+ "2026-12-04":"Meridian drafting starts. Due Tue Dec 8 at 12:15.",
+ "2026-12-06":"4:00 am work day. Two short Meridian tasks, then rest.",
+ "2026-12-08":"Meridian due at 12:15 pm."
 };
 const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let checks=store.get("daybook.three",{});
