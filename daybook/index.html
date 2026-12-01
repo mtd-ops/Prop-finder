@@ -116,21 +116,17 @@ h2{font-family:var(--f-display);font-size:15px;margin:8px 0 0;letter-spacing:.02
 
 <script>
 (function(){
-const START="2026-11-30", END="2026-12-06";
+const START="2026-12-01", END="2026-12-06";
 const M="meridian", C="class", K="career";
 const PLAN={
- "2026-11-30":[
-  [C,"CMSC 240: arrays and strings","Reverse an int array in place, then write your own strlen and a string copy that adds the '\\0'. Comments first, make it ASan clean"],
-  [M,"Finish snapshot notes","Page 10: what a snapshot is, the gain (less smear), the cost (writes to the cluster), and the to-confirm: do older snapshots already exist?"],
-  [M,"Tradeoff tables: target layer and acquisition strategy","Columns: option · what it gets you · what it costs · decision. Pages 7 and 8 are most of the strategy table already"]],
  "2026-12-01":[
-  [C,"CMSC 240: dynamic memory, then redo stats","Return a new copy of a string (malloc, check NULL, free in main). Then stats from a blank file, timed"],
-  [M,"Ranked preservation list","Skim the order-of-volatility parts of NIST SP 800-86 and RFC 3227, then rank: master RAM, trash, changelogs, expiring logs (SIEM 30 days), chunk data"],
-  [M,"Tradeoff table: OS, tools, system state","Linux vs Windows, which tools (memory, disk, MooseFS's own commands), how you hash copies and record cluster state before and after"]],
+  [C,"CMSC 240: three quick drills","20 minutes each from a blank file: reverse an int array in place, your own strlen, then return a malloc'd copy of a string (check NULL, free in main). ASan clean"],
+  [M,"Tradeoff tables: target layer and acquisition strategy","Option · gets · costs · decision. Pages 7 and 8 are most of the strategy table. Add snapshots as one row: less smear, but it writes to the cluster"],
+  [M,"Ranked preservation list","Rank what disappears first: master RAM, MooseFS trash, changelogs, expiring logs (raw SIEM 30 days), then chunk data. One line of why each"]],
  "2026-12-02":[
   [C,"CMSC 240: full mock exam","Four problems, timed like the real thing. Comments first, three fully clean before the fourth. Then stop: no cramming tonight"],
-  [M,"Draft the decision sections","One paragraph per decision from your tables: what you chose, what you rejected, what it costs. Cite the man pages and the blog"],
-  [M,"Draft integrity and limits","How you prove copies weren't altered, your footprint, and the to-confirm list as stated assumptions"]],
+  [M,"Draft the decision sections","One paragraph per decision from your tables and notes: what you chose, what you rejected, what it costs. Include OS and tools here (Linux; memory, disk and MooseFS's own commands)"],
+  [M,"Draft integrity and limits","How you hash and prove copies weren't altered, your footprint, smear, and the to-confirm list as stated assumptions"]],
  "2026-12-03":[
   [C,"CMSC 240 retake, 10:00 am","Breakfast, arrive early. Comments first, bank three clean programs before the fourth"],
   [M,"Executive summary, citations, final read","Write the summary last. Every claim has a source; every unknown is stated as an assumption"],
@@ -149,7 +145,7 @@ const PLAN={
   [K,"Python: ch. 4","Practice questions first"]]
 };
 const FOCUS={
- "2026-11-30":"Restart. C retake is Thursday at 10:00, Meridian final is Friday (check the syllabus). Three tasks a day.",
+ "2026-12-01":"C retake Thursday at 10:00, Meridian final Friday (check the syllabus). Three tasks today.",
  "2026-12-02":"Mock exam today. Lights out by 10:30: retake is tomorrow at 10:00.",
  "2026-12-03":"Retake at 10:00 am. Meridian wrap-up after.",
  "2026-12-04":"Meridian final day.",
